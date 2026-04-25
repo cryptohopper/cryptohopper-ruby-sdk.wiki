@@ -19,4 +19,4 @@ Welcome. This wiki hosts deeper-dive material that doesn't belong in the README:
 
 ## Sibling SDKs
 
-Every official SDK covers the same 18 API domains with the same error taxonomy and retry model. If you need the same thing in another language, you can port the shape 1:1: Node, Python, Go, Ruby, Rust, PHP, Dart, plus the `cryptohopper` CLI.
+Every official SDK covers the same 18 API domains with the same error taxonomy and retry model. If you need the same thing in another language, you can port the shape 1:1: Node, Python, Go, Ruby, Rust, PHP, Dart, Swift, plus the `cryptohopper` CLI.
