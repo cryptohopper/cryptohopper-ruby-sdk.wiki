@@ -8,6 +8,7 @@ Welcome. This wiki hosts deeper-dive material that doesn't belong in the README:
 - [[Authentication]] — bearer tokens, app keys, env vars
 - [[Error Handling|Error-Handling]] — every error code, when you'll see it, how to recover
 - [[Rate Limits|Rate-Limits]] — 429 retry logic, how to disable, custom back-off
+- [[Recipes]] — copyable patterns: backtest polling, fill detection, pattern-matching errors, Concurrent::Promises fan-out, WebMock testing
 
 ## Other resources
 
