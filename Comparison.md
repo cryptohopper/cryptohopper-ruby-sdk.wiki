@@ -48,7 +48,7 @@ All nine accept identical option semantics: `timeout` is per-request, `maxRetrie
 | **Swift** | `let hoppers = try await client.hoppers.list(exchange: "binance")` |
 | **CLI** | `cryptohopper hoppers list --exchange binance` |
 
-## Fetch a public ticker (no auth needed)
+## Fetch a ticker
 
 | Language | Snippet |
 |---|---|
@@ -62,7 +62,7 @@ All nine accept identical option semantics: `timeout` is per-request, `maxRetrie
 | **Swift** | `let t = try await client.exchange.ticker(exchange: "binance", market: "BTC/USDT")` |
 | **CLI** | `cryptohopper ticker binance BTC/USDT` |
 
-`/exchange/ticker` is unauthenticated. The SDK still requires a non-empty token at construction — pass an empty string or any placeholder if you only intend to hit public endpoints.
+Although `/exchange/ticker` is conceptually "public market data," the AWS API Gateway in front of the production API rejects every call without a valid OAuth bearer today (it returns `405 Missing Authentication Token`). Practical result: pass a real token to *every* SDK call. See [[Authentication]].
 
 ## Submit a backtest
 
@@ -126,11 +126,9 @@ For proxies, mTLS, request logging, etc.
 | **Swift** | `try Client(apiKey: token, maxRetries: 0)` |
 | **CLI** | not exposed — the underlying Node SDK retries 429 transparently |
 
-## Public-endpoint behaviour
+## Authentication is required on every endpoint
 
-A handful of endpoints (`/exchange/ticker`, `/exchange/candle`, `/exchange/orderbook`, `/exchange/markets`, `/exchange/exchanges`, `/exchange/forex-rates`, `/market/*`, `/platform/*`, `/tournaments/active`) accept anonymous calls. Every SDK still requires a non-empty `api_key` at construction; the server ignores the bearer header on whitelisted routes.
-
-| CLI | The five public CLI subcommands (`ticker`, `exchange list`, `exchange markets`, `tournaments active`, `signals list`) skip the persisted token entirely. |
+The AWS API Gateway in front of the production API rejects every call without a valid OAuth bearer token (returns `405 Missing Authentication Token`). This holds even on routes the API conceptually treats as "public market data" like `/exchange/ticker` and `/market/homepage`. Practical result: every SDK call (and every CLI subcommand, including `cryptohopper ticker`) requires a real token. See [[Authentication]] for how to issue one.
 
 ## Picking an SDK
 
