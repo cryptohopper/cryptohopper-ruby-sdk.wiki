@@ -6,6 +6,7 @@
 - [Error Handling](Error-Handling)
 - [Rate Limits](Rate-Limits)
 - [Recipes](Recipes)
+- [Comparison](Comparison)
 
 **Other SDKs**
 
